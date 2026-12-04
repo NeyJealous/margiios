@@ -1,0 +1,23 @@
+name: Marginalia
+options:
+  deploymentTarget:
+    iOS: "16.0"
+targets:
+  Marginalia:
+    type: application
+    platform: iOS
+    sources:
+      - Sources
+      - path: Resources
+        type: folder
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.neyjealous.marginalia
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Marginalia
+        INFOPLIST_KEY_NSMotionUsageDescription: "Шаги продвигают героя по сюжету. Данные не покидают этот iPhone."
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        CURRENT_PROJECT_VERSION: 1
+        MARKETING_VERSION: 0.1.0
+        SWIFT_VERSION: 5.0

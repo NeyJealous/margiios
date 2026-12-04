@@ -1,0 +1,535 @@
+[
+  {
+    "id": "h0",
+    "part": "HELL",
+    "length": 45000,
+    "name": {
+      "ru": "Преддверие и Ахерон",
+      "en": "The Vestibule and Acheron"
+    },
+    "guardian": {
+      "ru": "Харон",
+      "en": "Charon"
+    },
+    "trial": "Day",
+    "args": [
+      1.0
+    ],
+    "bribe": 2
+  },
+  {
+    "id": "h1",
+    "part": "HELL",
+    "length": 60000,
+    "name": {
+      "ru": "Лимб",
+      "en": "Limbo"
+    },
+    "guardian": {
+      "ru": "Минос",
+      "en": "Minos"
+    },
+    "trial": "Streak",
+    "args": [
+      2.0
+    ],
+    "bribe": 3
+  },
+  {
+    "id": "h2",
+    "part": "HELL",
+    "length": 75000,
+    "name": {
+      "ru": "Вихрь",
+      "en": "The Whirlwind"
+    },
+    "guardian": {
+      "ru": "Бес с мехами",
+      "en": "The Bellows Demon"
+    },
+    "trial": "Day",
+    "args": [
+      1.3
+    ],
+    "bribe": 3
+  },
+  {
+    "id": "h3",
+    "part": "HELL",
+    "length": 80000,
+    "name": {
+      "ru": "Дождь и грязь",
+      "en": "Rain and Mud"
+    },
+    "guardian": {
+      "ru": "Цербер",
+      "en": "Cerberus"
+    },
+    "trial": "Streak",
+    "args": [
+      3.0
+    ],
+    "bribe": 4
+  },
+  {
+    "id": "h4",
+    "part": "HELL",
+    "length": 85000,
+    "name": {
+      "ru": "Мешки",
+      "en": "The Sacks"
+    },
+    "guardian": {
+      "ru": "Плутос",
+      "en": "Plutus"
+    },
+    "trial": "Week",
+    "args": [],
+    "bribe": 4
+  },
+  {
+    "id": "h5",
+    "part": "HELL",
+    "length": 100000,
+    "name": {
+      "ru": "Стикс",
+      "en": "The Styx"
+    },
+    "guardian": {
+      "ru": "Флегий",
+      "en": "Phlegyas"
+    },
+    "trial": "Dawn",
+    "args": [
+      1500.0
+    ],
+    "bribe": 5
+  },
+  {
+    "id": "h6",
+    "part": "HELL",
+    "length": 90000,
+    "name": {
+      "ru": "Город Дит",
+      "en": "The City of Dis"
+    },
+    "guardian": {
+      "ru": "Фурии",
+      "en": "The Furies"
+    },
+    "trial": "Day",
+    "args": [
+      1.5
+    ],
+    "bribe": 5
+  },
+  {
+    "id": "h7",
+    "part": "HELL",
+    "length": 120000,
+    "name": {
+      "ru": "Кипящая река",
+      "en": "The Boiling River"
+    },
+    "guardian": {
+      "ru": "Кентавр Несс",
+      "en": "Nessus the Centaur"
+    },
+    "trial": "Streak",
+    "args": [
+      3.0,
+      1.2
+    ],
+    "bribe": 6
+  },
+  {
+    "id": "h8",
+    "part": "HELL",
+    "length": 130000,
+    "name": {
+      "ru": "Злые щели",
+      "en": "The Malebolge"
+    },
+    "guardian": {
+      "ru": "Злохвосты",
+      "en": "The Malebranche"
+    },
+    "trial": "Dusk",
+    "args": [
+      2000.0
+    ],
+    "bribe": 7
+  },
+  {
+    "id": "h9",
+    "part": "HELL",
+    "length": 100000,
+    "name": {
+      "ru": "Коцит",
+      "en": "Cocytus"
+    },
+    "guardian": {
+      "ru": "Великан Антей",
+      "en": "Antaeus the Giant"
+    },
+    "trial": "Day",
+    "args": [
+      2.0
+    ],
+    "bribe": 8
+  },
+  {
+    "id": "h10",
+    "part": "HELL",
+    "length": 70000,
+    "name": {
+      "ru": "Люцифер",
+      "en": "Lucifer"
+    },
+    "guardian": {
+      "ru": "Спуск",
+      "en": "The Descent"
+    },
+    "trial": "Streak",
+    "args": [
+      5.0
+    ],
+    "bribe": 10
+  },
+  {
+    "id": "a1",
+    "part": "ANTE",
+    "length": 57000,
+    "name": {
+      "ru": "Берег Чистилища",
+      "en": "The Shore of Purgatory"
+    },
+    "guardian": {
+      "ru": "Катон",
+      "en": "Cato"
+    },
+    "trial": "Dawn",
+    "args": [
+      1000.0
+    ],
+    "bribe": 0
+  },
+  {
+    "id": "a2",
+    "part": "ANTE",
+    "length": 80000,
+    "name": {
+      "ru": "Подножие горы",
+      "en": "The Foot of the Mountain"
+    },
+    "guardian": {
+      "ru": "Ангел у врат",
+      "en": "The Angel at the Gate"
+    },
+    "trial": "Day",
+    "args": [
+      1.2
+    ],
+    "bribe": 0
+  },
+  {
+    "id": "p1",
+    "part": "PURGATORY",
+    "length": 85000,
+    "name": {
+      "ru": "Уступ гордыни",
+      "en": "The Terrace of Pride"
+    },
+    "guardian": {
+      "ru": "Ангел уступа",
+      "en": "The Angel of the Terrace"
+    },
+    "trial": "Day",
+    "args": [
+      1.3
+    ],
+    "bribe": 0
+  },
+  {
+    "id": "p2",
+    "part": "PURGATORY",
+    "length": 85000,
+    "name": {
+      "ru": "Уступ зависти",
+      "en": "The Terrace of Envy"
+    },
+    "guardian": {
+      "ru": "Ангел уступа",
+      "en": "The Angel of the Terrace"
+    },
+    "trial": "Streak",
+    "args": [
+      3.0
+    ],
+    "bribe": 0
+  },
+  {
+    "id": "p3",
+    "part": "PURGATORY",
+    "length": 85000,
+    "name": {
+      "ru": "Уступ гнева",
+      "en": "The Terrace of Wrath"
+    },
+    "guardian": {
+      "ru": "Ангел уступа",
+      "en": "The Angel of the Terrace"
+    },
+    "trial": "Dusk",
+    "args": [
+      1500.0
+    ],
+    "bribe": 0
+  },
+  {
+    "id": "p4",
+    "part": "PURGATORY",
+    "length": 85000,
+    "name": {
+      "ru": "Уступ уныния",
+      "en": "The Terrace of Sloth"
+    },
+    "guardian": {
+      "ru": "Ангел уступа",
+      "en": "The Angel of the Terrace"
+    },
+    "trial": "Day",
+    "args": [
+      1.5
+    ],
+    "bribe": 0
+  },
+  {
+    "id": "p5",
+    "part": "PURGATORY",
+    "length": 85000,
+    "name": {
+      "ru": "Уступ скупости",
+      "en": "The Terrace of Avarice"
+    },
+    "guardian": {
+      "ru": "Ангел уступа",
+      "en": "The Angel of the Terrace"
+    },
+    "trial": "Week",
+    "args": [],
+    "bribe": 0
+  },
+  {
+    "id": "p6",
+    "part": "PURGATORY",
+    "length": 85000,
+    "name": {
+      "ru": "Уступ чревоугодия",
+      "en": "The Terrace of Gluttony"
+    },
+    "guardian": {
+      "ru": "Ангел уступа",
+      "en": "The Angel of the Terrace"
+    },
+    "trial": "Dawn",
+    "args": [
+      1500.0
+    ],
+    "bribe": 0
+  },
+  {
+    "id": "p7",
+    "part": "PURGATORY",
+    "length": 85000,
+    "name": {
+      "ru": "Уступ огня",
+      "en": "The Terrace of Fire"
+    },
+    "guardian": {
+      "ru": "Ангел уступа",
+      "en": "The Angel of the Terrace"
+    },
+    "trial": "Streak",
+    "args": [
+      4.0
+    ],
+    "bribe": 0
+  },
+  {
+    "id": "p8",
+    "part": "PURGATORY",
+    "length": 88000,
+    "name": {
+      "ru": "Земной рай",
+      "en": "The Earthly Paradise"
+    },
+    "guardian": {
+      "ru": "",
+      "en": ""
+    },
+    "trial": "None",
+    "args": [],
+    "bribe": 0
+  },
+  {
+    "id": "s1",
+    "part": "HEAVEN",
+    "length": 80000,
+    "name": {
+      "ru": "Небо Луны",
+      "en": "The Heaven of the Moon"
+    },
+    "guardian": {
+      "ru": "",
+      "en": ""
+    },
+    "trial": "None",
+    "args": [],
+    "bribe": 0
+  },
+  {
+    "id": "s2",
+    "part": "HEAVEN",
+    "length": 85000,
+    "name": {
+      "ru": "Небо Меркурия",
+      "en": "The Heaven of Mercury"
+    },
+    "guardian": {
+      "ru": "",
+      "en": ""
+    },
+    "trial": "None",
+    "args": [],
+    "bribe": 0
+  },
+  {
+    "id": "s3",
+    "part": "HEAVEN",
+    "length": 90000,
+    "name": {
+      "ru": "Небо Венеры",
+      "en": "The Heaven of Venus"
+    },
+    "guardian": {
+      "ru": "",
+      "en": ""
+    },
+    "trial": "None",
+    "args": [],
+    "bribe": 0
+  },
+  {
+    "id": "s4",
+    "part": "HEAVEN",
+    "length": 95000,
+    "name": {
+      "ru": "Небо Солнца",
+      "en": "The Heaven of the Sun"
+    },
+    "guardian": {
+      "ru": "",
+      "en": ""
+    },
+    "trial": "None",
+    "args": [],
+    "bribe": 0
+  },
+  {
+    "id": "s5",
+    "part": "HEAVEN",
+    "length": 95000,
+    "name": {
+      "ru": "Небо Марса",
+      "en": "The Heaven of Mars"
+    },
+    "guardian": {
+      "ru": "",
+      "en": ""
+    },
+    "trial": "None",
+    "args": [],
+    "bribe": 0
+  },
+  {
+    "id": "s6",
+    "part": "HEAVEN",
+    "length": 95000,
+    "name": {
+      "ru": "Небо Юпитера",
+      "en": "The Heaven of Jupiter"
+    },
+    "guardian": {
+      "ru": "",
+      "en": ""
+    },
+    "trial": "None",
+    "args": [],
+    "bribe": 0
+  },
+  {
+    "id": "s7",
+    "part": "HEAVEN",
+    "length": 100000,
+    "name": {
+      "ru": "Небо Сатурна",
+      "en": "The Heaven of Saturn"
+    },
+    "guardian": {
+      "ru": "",
+      "en": ""
+    },
+    "trial": "None",
+    "args": [],
+    "bribe": 0
+  },
+  {
+    "id": "s8",
+    "part": "HEAVEN",
+    "length": 100000,
+    "name": {
+      "ru": "Неподвижные звёзды",
+      "en": "The Fixed Stars"
+    },
+    "guardian": {
+      "ru": "",
+      "en": ""
+    },
+    "trial": "None",
+    "args": [],
+    "bribe": 0
+  },
+  {
+    "id": "s9",
+    "part": "HEAVEN",
+    "length": 105000,
+    "name": {
+      "ru": "Перводвигатель",
+      "en": "The Primum Mobile"
+    },
+    "guardian": {
+      "ru": "",
+      "en": ""
+    },
+    "trial": "None",
+    "args": [],
+    "bribe": 0
+  },
+  {
+    "id": "s10",
+    "part": "HEAVEN",
+    "length": 110000,
+    "name": {
+      "ru": "Эмпирей",
+      "en": "The Empyrean"
+    },
+    "guardian": {
+      "ru": "",
+      "en": ""
+    },
+    "trial": "None",
+    "args": [],
+    "bribe": 0
+  }
+]
