@@ -20,7 +20,7 @@ struct Miniature: View {
     var decorative = true
     var body: some View {
         if let root = Bundle.main.resourceURL,
-           let file = UIImage(contentsOfFile: root.appendingPathComponent("Resources/Art/\(name).\(name.hasPrefix("st_") ? "jpg" : "png")").path) {
+           let file = UIImage(contentsOfFile: root.appendingPathComponent("GameData/Art/\(name).\(name.hasPrefix("st_") ? "jpg" : "png")").path) {
             Image(uiImage: file).resizable().scaledToFit().clipShape(RoundedRectangle(cornerRadius: 12))
                 .accessibilityHidden(decorative)
         }
@@ -416,7 +416,7 @@ struct JourneyView: View {
 
     private func load() {
         do {
-            guard let url = Bundle.main.resourceURL?.appendingPathComponent("Resources") else { throw BackupError.invalid }
+            guard let url = Bundle.main.resourceURL?.appendingPathComponent("GameData") else { throw BackupError.invalid }
             tale = try Tale(root: url)
             contentReady = true
             #if DEBUG
@@ -480,7 +480,7 @@ struct JourneyView: View {
         if let previous, Calendar.autoupdatingCurrent.isDate(previous.timestamp, inSameDayAs: now),
            previous.stage == l(s.name), previous.roadNote == note, previous.steps == count, previous.quota == quota,
            previous.english == english { return }
-        let url = Bundle.main.resourceURL?.appendingPathComponent("Resources/Art/st_\(s.id).jpg")
+        let url = Bundle.main.resourceURL?.appendingPathComponent("GameData/Art/st_\(s.id).jpg")
         let miniature = url.flatMap { try? Data(contentsOf: $0) }
         if WidgetSnapshot(timestamp: now, stage: l(s.name), steps: count, quota: quota, roadNote: note,
                           english: english, miniature: miniature).write() {

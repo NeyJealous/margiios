@@ -8,7 +8,7 @@ targets:
     platform: iOS
     sources:
       - Sources
-      - path: Resources
+      - path: GameData
         type: folder
         buildPhase: resources
       - path: Assets.xcassets

@@ -20,18 +20,19 @@ jobs:
           set -euo pipefail
           curl -fsSL --retry 3 https://codeload.github.com/bigdevwhale/marginalia/tar.gz/refs/tags/v1.1.0 -o "$RUNNER_TEMP/upstream.tar.gz"
           echo "177cddbbeea77f4df07a29ef6434f0ef1b4d4a55f915673183dc57b2238fa5ae  $RUNNER_TEMP/upstream.tar.gz" | shasum -a 256 -c
-          mkdir -p "$RUNNER_TEMP/upstream" Resources/story Resources/Art
+          mkdir -p "$RUNNER_TEMP/upstream" GameData/story GameData/Art
           tar -xzf "$RUNNER_TEMP/upstream.tar.gz" --strip-components=1 -C "$RUNNER_TEMP/upstream"
-          cp "$RUNNER_TEMP/upstream/app/src/main/assets/story/"*.json Resources/story/
+          cp "$RUNNER_TEMP/upstream/app/src/main/assets/story/"*.json GameData/story/
+          cp LICENSE GameData/LICENSE.txt
           art="$RUNNER_TEMP/upstream/app/src/main/res/drawable-nodpi"
           for picture in "$art"/st_*.webp; do
             name="$(basename "$picture" .webp)"
             dwebp -quiet "$picture" -o "$RUNNER_TEMP/stage.png"
-            sips -s format jpeg -s formatOptions 87 "$RUNNER_TEMP/stage.png" --out "Resources/Art/$name.jpg" >/dev/null
+            sips -s format jpeg -s formatOptions 87 "$RUNNER_TEMP/stage.png" --out "GameData/Art/$name.jpg" >/dev/null
           done
           for picture in "$art"/dr_*.webp "$art"/wanted_*.webp "$art"/wantedf_*.webp; do
             name="$(basename "$picture" .webp)"
-            dwebp -quiet "$picture" -o "Resources/Art/$name.png"
+            dwebp -quiet "$picture" -o "GameData/Art/$name.png"
           done
           mkdir -p Assets.xcassets/AppIcon.appiconset
           echo '{"info":{"author":"xcode","version":1}}' > Assets.xcassets/Contents.json
@@ -41,7 +42,7 @@ jobs:
       - name: Test journey rules and saved games
         run: |
           swiftc Sources/RoadStage.swift Sources/Journey.swift Sources/Tale.swift Sources/Backup.swift Tests/main.swift -o "$RUNNER_TEMP/test-journey"
-          "$RUNNER_TEMP/test-journey" Resources
+          "$RUNNER_TEMP/test-journey" GameData
       - name: Generate project
         run: xcodegen generate
       - name: Build unsigned iPhone app
@@ -60,10 +61,14 @@ jobs:
           APP=.build/Build/Products/Release-iphoneos/Marginalia.app
           test -x "$APP/Marginalia"
           test -s "$APP/Assets.car"
-          test -f "$APP/Resources/road.json"
-          test -f "$APP/Resources/story/hell1.json"
-          test "$(find "$APP/Resources/Art" -name 'st_*.jpg' | wc -l | tr -d ' ')" = 31
-          test "$(find "$APP/Resources/Art" -name 'dr_*.png' | wc -l | tr -d ' ')" = 60
+          test -f "$APP/GameData/LICENSE.txt"
+          ditto "$APP" "$RUNNER_TEMP/signing-check/Marginalia.app"
+          codesign --force --sign - --timestamp=none "$RUNNER_TEMP/signing-check/Marginalia.app"
+          codesign --verify --strict "$RUNNER_TEMP/signing-check/Marginalia.app"
+          test -f "$APP/GameData/road.json"
+          test -f "$APP/GameData/story/hell1.json"
+          test "$(find "$APP/GameData/Art" -name 'st_*.jpg' | wc -l | tr -d ' ')" = 31
+          test "$(find "$APP/GameData/Art" -name 'dr_*.png' | wc -l | tr -d ' ')" = 60
           /usr/libexec/PlistBuddy -c 'Print :NSMotionUsageDescription' "$APP/Info.plist"
           mkdir -p package/Payload
           ditto "$APP" package/Payload/Marginalia.app
