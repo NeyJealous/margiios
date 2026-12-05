@@ -29,7 +29,7 @@ jobs:
             dwebp -quiet "$picture" -o "$RUNNER_TEMP/stage.png"
             sips -s format jpeg -s formatOptions 87 "$RUNNER_TEMP/stage.png" --out "Resources/Art/$name.jpg" >/dev/null
           done
-          for picture in "$art"/dr_*.webp; do
+          for picture in "$art"/dr_*.webp "$art"/wanted_*.webp "$art"/wantedf_*.webp; do
             name="$(basename "$picture" .webp)"
             dwebp -quiet "$picture" -o "Resources/Art/$name.png"
           done

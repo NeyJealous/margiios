@@ -98,3 +98,12 @@ for d in 0..<240 {
 }
 let complete = w.progress(start+240,road:road)
 check(complete.stage == 31 && complete.walked == 2_730_000 && (170...215).contains((complete.finished ?? 0)-start+1), "full walk through all 31 stages")
+let roles = tale.crimes
+check(!roles.isEmpty, "crime file is loaded")
+w.crime = roles.last!.id
+w.female = true
+let ending = tale.pages(complete, w, english: true)
+let crime = Tale.gender(roles.last!.line.en, female: true)
+let expected = crime.prefix(1).uppercased() + String(crime.dropFirst())
+check(ending.filter { $0.id.hasSuffix("GATE:0") }.contains { $0.text.contains(expected) }, "chosen charge is spoken in the final gate")
+check(ending.allSatisfy { !["{sin}", "{crime}", "{verdict}", "{coda}"].contains(where: $0.text.contains) }, "all story tokens resolved at completion")

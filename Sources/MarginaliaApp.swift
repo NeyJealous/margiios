@@ -20,7 +20,7 @@ struct Miniature: View {
     var decorative = true
     var body: some View {
         if let root = Bundle.main.resourceURL,
-           let file = UIImage(contentsOfFile: root.appendingPathComponent("Resources/Art/\(name).\(name.hasPrefix("dr_") ? "png" : "jpg")").path) {
+           let file = UIImage(contentsOfFile: root.appendingPathComponent("Resources/Art/\(name).\(name.hasPrefix("st_") ? "jpg" : "png")").path) {
             Image(uiImage: file).resizable().scaledToFit().clipShape(RoundedRectangle(cornerRadius: 12))
                 .accessibilityHidden(decorative)
         }
@@ -62,6 +62,7 @@ struct JourneyView: View {
     @State private var importing = false
     @State private var exporting = false
     @State private var shareURL: URL?
+    @State private var choosingPostcard = false
     @State private var document = SaveDocument()
     @State private var started = false
     @State private var contentReady = false
@@ -230,7 +231,32 @@ struct JourneyView: View {
                     .buttonStyle(.bordered).disabled(busy)
                 Button(t("Открыть книгу", "Open the book")) { selected = 1 }
                     .buttonStyle(.borderedProminent)
-                Button(t("Сделать открытку", "Make a postcard")) { makePostcard(s, count: count, steps: p.walked) }
+                Button(t("Сделать открытку", "Make a postcard")) { choosingPostcard = true }
+                    .confirmationDialog(t("Вид открытки", "Postcard style"), isPresented: $choosingPostcard, titleVisibility: .visible) {
+                        Button(t("День в пути", "Day on the road")) {
+                            makePostcard(title: l(s.name), note: t("\(num(count)) шагов сегодня · \(num(p.walked)) в пути",
+                                                                  "\(num(count)) steps today · \(num(p.walked)) on the road"),
+                                         pictures: ["st_\(s.id)"])
+                        }
+                        Button(t("Разыскивается", "Wanted poster")) {
+                            makePostcard(title: t("Разыскивается", "Wanted"), note: l(s.name), pictures: [poster(w, p)])
+                        }
+                        if let i = p.passed.keys.sorted().last(where: { tale.road[$0].trial != "None" }), let pass = p.passed[i] {
+                            Button(t("Грамота стража", "Guardian’s charter")) {
+                                let stage = tale.road[i]
+                                let how = pass.bribed ? t("Пройдён за ветки", "Passed with branches") : t("Испытание пройдено", "Trial completed")
+                                makePostcard(title: l(stage.guardian), note: "\(how) · \(date(pass.day))", pictures: ["st_\(stage.id)"])
+                            }
+                        }
+                        if !w.found.isEmpty {
+                            Button(t("Находки на полях", "In the margins")) {
+                                let ids = w.found.keys.sorted { (w.found[$0] ?? 0, $0) > (w.found[$1] ?? 0, $1) }
+                                makePostcard(title: t("На полях", "In the margins"),
+                                             note: t("Найдено: \(w.found.count) из 60", "Found: \(w.found.count) of 60"),
+                                             pictures: ids.prefix(4).map { "dr_\($0)" })
+                            }
+                        }
+                    }
                 if let shareURL { ShareLink(item: shareURL) }
             }
         }
@@ -304,6 +330,18 @@ struct JourneyView: View {
     private func satchel(_ w: Journey, _ p: RoadProgress) -> some View {
         VStack(alignment: .leading, spacing: 18) {
             Text(t("Веток: \(w.balance(today))", "Branches: \(w.balance(today))")).font(.headline)
+            DisclosureGroup(t("Разыскивается", "Wanted poster")) {
+                Miniature(name: poster(w, p)).frame(maxWidth: 250).frame(maxWidth: .infinity)
+                if let clean = tale.road.firstIndex(where: { $0.id == "a2" }), p.passed[clean] != nil {
+                    let marks = 7 - (1...7).filter { n in
+                        tale.road.firstIndex(where: { $0.id == "p\(n)" }).map { p.passed[$0] != nil } ?? false
+                    }.count
+                    if marks > 0 {
+                        Text(String(repeating: "P ", count: marks)).font(.system(.title2, design: .serif))
+                            .accessibilityLabel(t("Отметок Чистилища: \(marks)", "Marks of Purgatory: \(marks)"))
+                    } else { Text(t("Все отметки Чистилища стёрты.", "Every mark of Purgatory has been erased.")) }
+                }
+            }
             Text(t("Индульгенций: \(w.indulgences) / 2", "Indulgences: \(w.indulgences) / 2"))
             Text(t("Урок приносит ветку, двойной урок приносит две. Индульгенция может спасти серию и стоит 5 веток.",
                    "A lesson earns one branch; a double lesson earns two. An indulgence can save a streak and costs five branches.")).font(.footnote)
@@ -485,12 +523,20 @@ struct JourneyView: View {
         }
     }
 
-    @MainActor private func makePostcard(_ s: RoadStage, count: Int, steps: Int) {
+    private func poster(_ w: Journey, _ p: RoadProgress) -> String {
+        let passed = p.passed.keys.filter { $0 <= 10 }.count
+        let level = min(3, passed / 3)
+        return w.female ? "wantedf_\(level)" : "wanted_\(level)"
+    }
+
+    @MainActor private func makePostcard(title: String, note: String, pictures: [String]) {
         let card = VStack(spacing: 20) {
             Text("MARGINALIA").font(.system(.headline, design: .serif).smallCaps())
-            Miniature(name: "st_\(s.id)")
-            Text(l(s.name)).font(.system(.title, design: .serif).bold())
-            Text(t("\(num(count)) шагов сегодня · \(num(steps)) в пути", "\(num(count)) steps today · \(num(steps)) on the road"))
+            HStack(spacing: 12) {
+                ForEach(pictures, id: \.self) { Miniature(name: $0) }
+            }
+            Text(title).font(.system(.title, design: .serif).bold())
+            Text(note)
         }.padding(35).frame(width: 500).background(parchment).foregroundStyle(ink)
         let renderer = ImageRenderer(content: card)
         renderer.scale = 2

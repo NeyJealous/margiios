@@ -75,7 +75,7 @@ struct Tale {
                 let line = l(actual?.line)
                 append("GATE:0", l(s.guardian).isEmpty ? l(s.name) : l(s.guardian), l(gate)
                     .replacingOccurrences(of: "{sin}", with: sin)
-                    .replacingOccurrences(of: "{crime}", with: line.prefix(1).uppercased() + line.dropFirst())
+                    .replacingOccurrences(of: "{crime}", with: line.prefix(1).uppercased() + String(line.dropFirst()))
                     .replacingOccurrences(of: "{verdict}", with: l(actual?.verdict))
                     .replacingOccurrences(of: "{coda}", with: l(actual?.coda)))
             }
