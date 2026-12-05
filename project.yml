@@ -11,6 +11,7 @@ targets:
       - path: Resources
         type: folder
         buildPhase: resources
+      - path: Assets.xcassets
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: io.github.neyjealous.marginalia
@@ -18,6 +19,26 @@ targets:
         INFOPLIST_KEY_CFBundleDisplayName: Marginalia
         INFOPLIST_KEY_NSMotionUsageDescription: "Шаги продвигают героя по сюжету. Данные не покидают этот iPhone."
         INFOPLIST_KEY_UILaunchScreen_Generation: YES
-        CURRENT_PROJECT_VERSION: 1
-        MARKETING_VERSION: 0.1.0
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        CURRENT_PROJECT_VERSION: 2
+        MARKETING_VERSION: 1.0.0
         SWIFT_VERSION: 5.0
+  MarginaliaUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [UITests]
+    dependencies:
+      - target: Marginalia
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.neyjealous.marginalia.uitests
+        GENERATE_INFOPLIST_FILE: YES
+        SWIFT_VERSION: 5.0
+schemes:
+  Marginalia:
+    build:
+      targets:
+        Marginalia: all
+    test:
+      targets: [MarginaliaUITests]
+      buildImplicitDependencies: true

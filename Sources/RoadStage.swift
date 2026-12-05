@@ -19,3 +19,7 @@ struct RoadStage: Decodable, Identifiable {
         try JSONDecoder().decode([RoadStage].self, from: data)
     }
 }
+
+extension LocalizedText {
+    func inLanguage(_ english: Bool) -> String { english ? en : ru }
+}

@@ -8,7 +8,7 @@ permissions:
 jobs:
   build:
     runs-on: macos-15
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
@@ -23,28 +23,53 @@ jobs:
           mkdir -p "$RUNNER_TEMP/upstream" Resources/story Resources/Art
           tar -xzf "$RUNNER_TEMP/upstream.tar.gz" --strip-components=1 -C "$RUNNER_TEMP/upstream"
           cp "$RUNNER_TEMP/upstream/app/src/main/assets/story/"*.json Resources/story/
-          for picture in "$RUNNER_TEMP/upstream/app/src/main/res/drawable-nodpi/"st_*.webp; do
+          art="$RUNNER_TEMP/upstream/app/src/main/res/drawable-nodpi"
+          for picture in "$art"/st_*.webp; do
+            name="$(basename "$picture" .webp)"
+            dwebp -quiet "$picture" -o "$RUNNER_TEMP/stage.png"
+            sips -s format jpeg -s formatOptions 87 "$RUNNER_TEMP/stage.png" --out "Resources/Art/$name.jpg" >/dev/null
+          done
+          for picture in "$art"/dr_*.webp; do
             name="$(basename "$picture" .webp)"
             dwebp -quiet "$picture" -o "Resources/Art/$name.png"
           done
+          mkdir -p Assets.xcassets/AppIcon.appiconset
+          echo '{"info":{"author":"xcode","version":1}}' > Assets.xcassets/Contents.json
+          echo '{"images":[{"filename":"Icon.png","idiom":"universal","platform":"ios","size":"1024x1024"}],"info":{"author":"xcode","version":1}}' > Assets.xcassets/AppIcon.appiconset/Contents.json
+          dwebp -quiet "$art/ic_launcher_fg.webp" -o "$RUNNER_TEMP/foreground.png"
+          swift Scripts/icon.swift "$RUNNER_TEMP/foreground.png" Assets.xcassets/AppIcon.appiconset/Icon.png
+      - name: Test journey rules and saved games
+        run: |
+          swiftc Sources/RoadStage.swift Sources/Journey.swift Sources/Tale.swift Sources/Backup.swift Tests/main.swift -o "$RUNNER_TEMP/test-journey"
+          "$RUNNER_TEMP/test-journey" Resources
       - name: Generate project
         run: xcodegen generate
       - name: Build unsigned iPhone app
         run: |
           set -euo pipefail
           xcodebuild -project Marginalia.xcodeproj -scheme Marginalia -configuration Release -destination 'generic/platform=iOS' -derivedDataPath .build CODE_SIGNING_ALLOWED=NO build
+      - name: Run iPhone simulator smoke test
+        run: |
+          set -euo pipefail
+          device=$(xcrun simctl list devices available -j | python3 -c 'import json,sys; devices=json.load(sys.stdin)["devices"]; print(next(d["udid"] for _, ds in reversed(sorted(devices.items(),key=lambda x:tuple(int(y) for y in x[0].split(".iOS-")[-1].split("-")) if ".iOS-" in x[0] else (0,))) for d in ds if d["name"].startswith("iPhone") and d.get("isAvailable")))')
+          xcodebuild test -project Marginalia.xcodeproj -scheme Marginalia -destination "id=$device" \
+            -derivedDataPath .build-sim -parallel-testing-enabled NO -resultBundlePath "$RUNNER_TEMP/JourneySmoke.xcresult"
       - name: Package IPA
         run: |
           set -euo pipefail
           APP=.build/Build/Products/Release-iphoneos/Marginalia.app
           test -x "$APP/Marginalia"
+          test -s "$APP/Assets.car"
           test -f "$APP/Resources/road.json"
           test -f "$APP/Resources/story/hell1.json"
+          test "$(find "$APP/Resources/Art" -name 'st_*.jpg' | wc -l | tr -d ' ')" = 31
+          test "$(find "$APP/Resources/Art" -name 'dr_*.png' | wc -l | tr -d ' ')" = 60
           /usr/libexec/PlistBuddy -c 'Print :NSMotionUsageDescription' "$APP/Info.plist"
           mkdir -p package/Payload
           ditto "$APP" package/Payload/Marginalia.app
           (cd package && zip -qr ../Marginalia-unsigned.ipa Payload)
           unzip -tq Marginalia-unsigned.ipa
+          shasum -a 256 Marginalia-unsigned.ipa
       - uses: actions/upload-artifact@v4
         with:
           name: Marginalia-unsigned-IPA

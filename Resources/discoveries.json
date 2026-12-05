@@ -1,0 +1,662 @@
+[
+  {
+    "id": 0,
+    "name": {
+      "ru": "Лягушка-перевозчица",
+      "en": "The Ferry Frog"
+    },
+    "hint": {
+      "ru": "На полях главы «Преддверие и Ахерон».",
+      "en": "In the margins of the chapter “The Vestibule and Acheron”."
+    }
+  },
+  {
+    "id": 1,
+    "name": {
+      "ru": "Сова-книжница",
+      "en": "The Bookish Owl"
+    },
+    "hint": {
+      "ru": "На полях главы «Лимб».",
+      "en": "In the margins of the chapter “Limbo”."
+    }
+  },
+  {
+    "id": 2,
+    "name": {
+      "ru": "Заяц ловит шапку",
+      "en": "Hare After a Hat"
+    },
+    "hint": {
+      "ru": "На полях главы «Вихрь».",
+      "en": "In the margins of the chapter “The Whirlwind”."
+    }
+  },
+  {
+    "id": 3,
+    "name": {
+      "ru": "Трёхглавый щенок",
+      "en": "The Three-Headed Pup"
+    },
+    "hint": {
+      "ru": "На полях главы «Дождь и грязь».",
+      "en": "In the margins of the chapter “Rain and Mud”."
+    }
+  },
+  {
+    "id": 4,
+    "name": {
+      "ru": "Улитка с мешком",
+      "en": "Snail with a Sack"
+    },
+    "hint": {
+      "ru": "На полях главы «Мешки».",
+      "en": "In the margins of the chapter “The Sacks”."
+    }
+  },
+  {
+    "id": 5,
+    "name": {
+      "ru": "Цапля в лодке",
+      "en": "Heron in a Boat"
+    },
+    "hint": {
+      "ru": "На полях главы «Стикс».",
+      "en": "In the margins of the chapter “The Styx”."
+    }
+  },
+  {
+    "id": 6,
+    "name": {
+      "ru": "Саламандра у лампы",
+      "en": "Salamander by the Lamp"
+    },
+    "hint": {
+      "ru": "На полях главы «Город Дит».",
+      "en": "In the margins of the chapter “The City of Dis”."
+    }
+  },
+  {
+    "id": 7,
+    "name": {
+      "ru": "Заяц-кентавр",
+      "en": "The Hare Centaur"
+    },
+    "hint": {
+      "ru": "На полях главы «Кипящая река».",
+      "en": "In the margins of the chapter “The Boiling River”."
+    }
+  },
+  {
+    "id": 8,
+    "name": {
+      "ru": "Обезьяна-писарь",
+      "en": "The Monkey Clerk"
+    },
+    "hint": {
+      "ru": "На полях главы «Злые щели».",
+      "en": "In the margins of the chapter “The Malebolge”."
+    }
+  },
+  {
+    "id": 9,
+    "name": {
+      "ru": "Рыба на коньках",
+      "en": "Fish on Skates"
+    },
+    "hint": {
+      "ru": "На полях главы «Коцит».",
+      "en": "In the margins of the chapter “Cocytus”."
+    }
+  },
+  {
+    "id": 10,
+    "name": {
+      "ru": "Летучая мышь с книгой",
+      "en": "Bat with a Book"
+    },
+    "hint": {
+      "ru": "На полях главы «Люцифер».",
+      "en": "In the margins of the chapter “Lucifer”."
+    }
+  },
+  {
+    "id": 11,
+    "name": {
+      "ru": "Журавль умывается",
+      "en": "The Crane Washing"
+    },
+    "hint": {
+      "ru": "На полях главы «Берег Чистилища».",
+      "en": "In the margins of the chapter “The Shore of Purgatory”."
+    }
+  },
+  {
+    "id": 12,
+    "name": {
+      "ru": "Рыцарь и улитка",
+      "en": "The Knight and the Snail"
+    },
+    "hint": {
+      "ru": "На полях главы «Подножие горы».",
+      "en": "In the margins of the chapter “The Foot of the Mountain”."
+    }
+  },
+  {
+    "id": 13,
+    "name": {
+      "ru": "Гордый осёл",
+      "en": "The Proud Donkey"
+    },
+    "hint": {
+      "ru": "На полях главы «Уступ гордыни».",
+      "en": "In the margins of the chapter “The Terrace of Pride”."
+    }
+  },
+  {
+    "id": 14,
+    "name": {
+      "ru": "Кошка с лютней",
+      "en": "Cat with a Lute"
+    },
+    "hint": {
+      "ru": "На полях главы «Уступ зависти».",
+      "en": "In the margins of the chapter “The Terrace of Envy”."
+    }
+  },
+  {
+    "id": 15,
+    "name": {
+      "ru": "Лис с кадилом",
+      "en": "Fox with a Censer"
+    },
+    "hint": {
+      "ru": "На полях главы «Уступ гнева».",
+      "en": "In the margins of the chapter “The Terrace of Wrath”."
+    }
+  },
+  {
+    "id": 16,
+    "name": {
+      "ru": "Бегущий кролик",
+      "en": "The Running Rabbit"
+    },
+    "hint": {
+      "ru": "На полях главы «Уступ уныния».",
+      "en": "In the margins of the chapter “The Terrace of Sloth”."
+    }
+  },
+  {
+    "id": 17,
+    "name": {
+      "ru": "Дракончик на монете",
+      "en": "Dragon on a Coin"
+    },
+    "hint": {
+      "ru": "На полях главы «Уступ скупости».",
+      "en": "In the margins of the chapter “The Terrace of Avarice”."
+    }
+  },
+  {
+    "id": 18,
+    "name": {
+      "ru": "Свинья и яблоко",
+      "en": "The Pig and the Apple"
+    },
+    "hint": {
+      "ru": "На полях главы «Уступ чревоугодия».",
+      "en": "In the margins of the chapter “The Terrace of Gluttony”."
+    }
+  },
+  {
+    "id": 19,
+    "name": {
+      "ru": "Птичка в огне",
+      "en": "Bird in the Fire"
+    },
+    "hint": {
+      "ru": "На полях главы «Уступ огня».",
+      "en": "In the margins of the chapter “The Terrace of Fire”."
+    }
+  },
+  {
+    "id": 20,
+    "name": {
+      "ru": "Единорог у ручья",
+      "en": "Unicorn at the Stream"
+    },
+    "hint": {
+      "ru": "На полях главы «Земной рай».",
+      "en": "In the margins of the chapter “The Earthly Paradise”."
+    }
+  },
+  {
+    "id": 21,
+    "name": {
+      "ru": "Лунный заяц",
+      "en": "The Moon Hare"
+    },
+    "hint": {
+      "ru": "На полях главы «Небо Луны».",
+      "en": "In the margins of the chapter “The Heaven of the Moon”."
+    }
+  },
+  {
+    "id": 22,
+    "name": {
+      "ru": "Павлин-гонец",
+      "en": "The Peacock Courier"
+    },
+    "hint": {
+      "ru": "На полях главы «Небо Меркурия».",
+      "en": "In the margins of the chapter “The Heaven of Mercury”."
+    }
+  },
+  {
+    "id": 23,
+    "name": {
+      "ru": "Медведь с арфой",
+      "en": "Bear with a Harp"
+    },
+    "hint": {
+      "ru": "На полях главы «Небо Венеры».",
+      "en": "In the margins of the chapter “The Heaven of Venus”."
+    }
+  },
+  {
+    "id": 24,
+    "name": {
+      "ru": "Солнечный лев",
+      "en": "The Sun Lion"
+    },
+    "hint": {
+      "ru": "На полях главы «Небо Солнца».",
+      "en": "In the margins of the chapter “The Heaven of the Sun”."
+    }
+  },
+  {
+    "id": 25,
+    "name": {
+      "ru": "Кролик-рыцарь",
+      "en": "The Rabbit Knight"
+    },
+    "hint": {
+      "ru": "На полях главы «Небо Марса».",
+      "en": "In the margins of the chapter “The Heaven of Mars”."
+    }
+  },
+  {
+    "id": 26,
+    "name": {
+      "ru": "Орёл с весами",
+      "en": "Eagle with Scales"
+    },
+    "hint": {
+      "ru": "На полях главы «Небо Юпитера».",
+      "en": "In the margins of the chapter “The Heaven of Jupiter”."
+    }
+  },
+  {
+    "id": 27,
+    "name": {
+      "ru": "Монах на лестнице",
+      "en": "Monk on a Ladder"
+    },
+    "hint": {
+      "ru": "На полях главы «Небо Сатурна».",
+      "en": "In the margins of the chapter “The Heaven of Saturn”."
+    }
+  },
+  {
+    "id": 28,
+    "name": {
+      "ru": "Ёж со звездой",
+      "en": "Hedgehog with a Star"
+    },
+    "hint": {
+      "ru": "На полях главы «Неподвижные звёзды».",
+      "en": "In the margins of the chapter “The Fixed Stars”."
+    }
+  },
+  {
+    "id": 29,
+    "name": {
+      "ru": "Крылатый львёнок",
+      "en": "The Winged Cub"
+    },
+    "hint": {
+      "ru": "На полях главы «Перводвигатель».",
+      "en": "In the margins of the chapter “The Primum Mobile”."
+    }
+  },
+  {
+    "id": 30,
+    "name": {
+      "ru": "Птица на розе",
+      "en": "Bird on the Rose"
+    },
+    "hint": {
+      "ru": "На полях главы «Эмпирей».",
+      "en": "In the margins of the chapter “The Empyrean”."
+    }
+  },
+  {
+    "id": 31,
+    "name": {
+      "ru": "Задом на козе",
+      "en": "Backwards on a Goat"
+    },
+    "hint": {
+      "ru": "15 000 шагов за день.",
+      "en": "A day of 15,000 steps."
+    }
+  },
+  {
+    "id": 32,
+    "name": {
+      "ru": "Заяц с топором",
+      "en": "Hare with an Axe"
+    },
+    "hint": {
+      "ru": "20 000 шагов за день.",
+      "en": "A day of 20,000 steps."
+    }
+  },
+  {
+    "id": 33,
+    "name": {
+      "ru": "Улитка-замок",
+      "en": "The Castle Snail"
+    },
+    "hint": {
+      "ru": "25 000 шагов за день.",
+      "en": "A day of 25,000 steps."
+    }
+  },
+  {
+    "id": 34,
+    "name": {
+      "ru": "Пёс-епископ",
+      "en": "The Bishop Dog"
+    },
+    "hint": {
+      "ru": "30 000 шагов за день.",
+      "en": "A day of 30,000 steps."
+    }
+  },
+  {
+    "id": 35,
+    "name": {
+      "ru": "Лис-проповедник",
+      "en": "The Preaching Fox"
+    },
+    "hint": {
+      "ru": "Три урока подряд.",
+      "en": "Three lessons in a row."
+    }
+  },
+  {
+    "id": 36,
+    "name": {
+      "ru": "Кошка с крысой",
+      "en": "Cat with a Rat"
+    },
+    "hint": {
+      "ru": "Семь уроков подряд.",
+      "en": "A week of lessons in a row."
+    }
+  },
+  {
+    "id": 37,
+    "name": {
+      "ru": "Обезьяна с волынкой",
+      "en": "Monkey with Bagpipes"
+    },
+    "hint": {
+      "ru": "Четырнадцать уроков подряд.",
+      "en": "Two weeks of lessons in a row."
+    }
+  },
+  {
+    "id": 38,
+    "name": {
+      "ru": "Улитка на коне",
+      "en": "Snail on Horseback"
+    },
+    "hint": {
+      "ru": "Тридцать уроков подряд.",
+      "en": "Thirty lessons in a row."
+    }
+  },
+  {
+    "id": 39,
+    "name": {
+      "ru": "Петух с трубой",
+      "en": "Rooster with a Trumpet"
+    },
+    "hint": {
+      "ru": "2 000 шагов до шести утра.",
+      "en": "2,000 steps before six in the morning."
+    }
+  },
+  {
+    "id": 40,
+    "name": {
+      "ru": "Сова с фонарём",
+      "en": "Owl with a Lantern"
+    },
+    "hint": {
+      "ru": "1 000 шагов после одиннадцати вечера.",
+      "en": "1,000 steps after eleven at night."
+    }
+  },
+  {
+    "id": 41,
+    "name": {
+      "ru": "Волк в капюшоне",
+      "en": "The Hooded Wolf"
+    },
+    "hint": {
+      "ru": "Урок в полнолуние.",
+      "en": "A lesson done at full moon."
+    }
+  },
+  {
+    "id": 42,
+    "name": {
+      "ru": "Ёж со свечой",
+      "en": "Hedgehog with a Candle"
+    },
+    "hint": {
+      "ru": "Урок в новолуние.",
+      "en": "A lesson done at new moon."
+    }
+  },
+  {
+    "id": 43,
+    "name": {
+      "ru": "Осёл в очках",
+      "en": "Donkey in Spectacles"
+    },
+    "hint": {
+      "ru": "Урок в четыре понедельника.",
+      "en": "Four Mondays with the lesson done."
+    }
+  },
+  {
+    "id": 44,
+    "name": {
+      "ru": "Чёрный кот под лестницей",
+      "en": "Black Cat under a Ladder"
+    },
+    "hint": {
+      "ru": "Урок в пятницу, тринадцатое.",
+      "en": "A lesson on Friday the 13th."
+    }
+  },
+  {
+    "id": 45,
+    "name": {
+      "ru": "Медведь с бубном",
+      "en": "Bear with a Tambourine"
+    },
+    "hint": {
+      "ru": "Урок и в субботу, и в воскресенье.",
+      "en": "Both weekend days with the lesson done."
+    }
+  },
+  {
+    "id": 46,
+    "name": {
+      "ru": "Вепрь с венком",
+      "en": "Boar with a Wreath"
+    },
+    "hint": {
+      "ru": "5 000 шагов первого января.",
+      "en": "5,000 steps on the first of January."
+    }
+  },
+  {
+    "id": 47,
+    "name": {
+      "ru": "Олень с листьями",
+      "en": "Stag in Leaf"
+    },
+    "hint": {
+      "ru": "Первая ветка с листочком (двойной урок).",
+      "en": "The first branch in leaf (a double lesson)."
+    }
+  },
+  {
+    "id": 48,
+    "name": {
+      "ru": "Человек с деревцем",
+      "en": "Man with a Sapling"
+    },
+    "hint": {
+      "ru": "Десять веток с листочком.",
+      "en": "Ten branches in leaf."
+    }
+  },
+  {
+    "id": 49,
+    "name": {
+      "ru": "Улитка-паломница",
+      "en": "The Pilgrim Snail"
+    },
+    "hint": {
+      "ru": "100 000 шагов по дороге.",
+      "en": "100,000 steps along the road."
+    }
+  },
+  {
+    "id": 50,
+    "name": {
+      "ru": "Пёс-паломник",
+      "en": "The Pilgrim Dog"
+    },
+    "hint": {
+      "ru": "500 000 шагов по дороге.",
+      "en": "500,000 steps along the road."
+    }
+  },
+  {
+    "id": 51,
+    "name": {
+      "ru": "Цапля в сапогах",
+      "en": "Heron in Boots"
+    },
+    "hint": {
+      "ru": "Миллион шагов по дороге.",
+      "en": "A million steps along the road."
+    }
+  },
+  {
+    "id": 52,
+    "name": {
+      "ru": "Черепаха с колокольней",
+      "en": "Turtle with a Belfry"
+    },
+    "hint": {
+      "ru": "Два миллиона шагов по дороге.",
+      "en": "Two million steps."
+    }
+  },
+  {
+    "id": 53,
+    "name": {
+      "ru": "Свинья с грамотой",
+      "en": "Pig with a Charter"
+    },
+    "hint": {
+      "ru": "Купить индульгенцию.",
+      "en": "Buy an indulgence."
+    }
+  },
+  {
+    "id": 54,
+    "name": {
+      "ru": "Ворона и лягушка",
+      "en": "The Crow and the Frog"
+    },
+    "hint": {
+      "ru": "Дать стражу взятку.",
+      "en": "Bribe a guardian."
+    }
+  },
+  {
+    "id": 55,
+    "name": {
+      "ru": "Лев с веткой",
+      "en": "Lion with a Branch"
+    },
+    "hint": {
+      "ru": "Честно пройти пятерых стражей ада.",
+      "en": "Pass five guardians of hell honestly."
+    }
+  },
+  {
+    "id": 56,
+    "name": {
+      "ru": "Грифон с узелком",
+      "en": "Griffin with a Bundle"
+    },
+    "hint": {
+      "ru": "Три двойных урока подряд.",
+      "en": "Three double lessons in a row."
+    }
+  },
+  {
+    "id": 57,
+    "name": {
+      "ru": "Коза идёт домой",
+      "en": "The Goat Comes Home"
+    },
+    "hint": {
+      "ru": "Вернуться к урокам после трёх пропущенных дней.",
+      "en": "Come back to the lessons after three missed days."
+    }
+  },
+  {
+    "id": 58,
+    "name": {
+      "ru": "Бесёнок считает",
+      "en": "The Imp Counting"
+    },
+    "hint": {
+      "ru": "Закончить день на 6 66x шагах.",
+      "en": "End a day on 6,66x steps."
+    }
+  },
+  {
+    "id": 59,
+    "name": {
+      "ru": "Семь птиц",
+      "en": "Seven Birds"
+    },
+    "hint": {
+      "ru": "Урок в каждый день недели.",
+      "en": "A lesson on each of the seven weekdays."
+    }
+  }
+]

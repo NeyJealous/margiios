@@ -1,4 +1,8 @@
 .build/
+.build-sim/
+Assets.xcassets/
+Resources/Art/
+Resources/story/
 *.xcodeproj/
 *.ipa
 package/
