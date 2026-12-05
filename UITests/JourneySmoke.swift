@@ -6,7 +6,7 @@ final class JourneySmoke: XCTestCase {
         app.launchArguments = ["--uitest-demo"]
         app.launch()
         XCTAssertTrue(app.staticTexts["Charon"].waitForExistence(timeout: 12))
-        XCTAssertTrue(app.staticTexts.containing(NSPredicate(format: "label BEGINSWITH %@", "Banked at the gate:")).firstMatch.exists)
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH %@", "Banked at the gate:")).firstMatch.waitForExistence(timeout: 8))
         app.tabBars.buttons["Book"].tap()
         XCTAssertTrue(app.navigationBars["Book"].exists)
         app.tabBars.buttons["Map"].tap()
