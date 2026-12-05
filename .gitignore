@@ -7,3 +7,6 @@ Resources/story/
 *.ipa
 package/
 .DS_Store
+.build-widget/
+package-widget/
+Config/Generated*.plist

@@ -20,10 +20,10 @@ final class PhoneSteps {
         func boundary(_ hour: Int) -> Date {
             calendar.date(bySettingHour: hour, minute: 0, second: 0, of: start, matchingPolicy: .nextTime) ?? end
         }
-        let dawn = await (try? count(earliest, min(boundary(7), end))) ?? 0
-        let early = await (try? count(earliest, min(boundary(6), end))) ?? 0
-        let dusk = await (try? count(max(earliest, boundary(21)), end)) ?? 0
-        let late = await (try? count(max(earliest, boundary(23)), end)) ?? 0
+        let dawn = (try? await count(earliest, min(boundary(7), end))) ?? 0
+        let early = (try? await count(earliest, min(boundary(6), end))) ?? 0
+        let dusk = (try? await count(max(earliest, boundary(21)), end)) ?? 0
+        let late = (try? await count(max(earliest, boundary(23)), end)) ?? 0
         return Walk(total: total, beforeSix: min(total, early), beforeSeven: min(total, dawn),
                     afterNine: min(total, dusk), afterEleven: min(total, late))
     }

@@ -2,6 +2,9 @@ import Foundation
 import SwiftUI
 import UniformTypeIdentifiers
 import UIKit
+#if MARGINALIA_WIDGET
+import WidgetKit
+#endif
 
 @main
 struct MarginaliaApp: App {
@@ -100,6 +103,8 @@ struct JourneyView: View {
             load()
             if journey != nil { await refresh() }
         }
+        .onOpenURL { url in if url.scheme == "margiios" && url.host == "book" { selected = 1 } }
+        .onChange(of: english) { _ in if let journey { updateWidget(journey) } }
         .task(id: phase) {
             guard phase == .active else { return }
             if journey != nil { await refresh() }
@@ -415,11 +420,37 @@ struct JourneyView: View {
         #if DEBUG
         if demo { journey = w; return }
         #endif
+        updateWidget(w)
         guard let data = try? JSONEncoder().encode(w), data != saved else { journey = w; return }
         if let previous = journey, let encoded = try? JSONEncoder().encode(previous) { recovery = encoded }
         saved = data
         journey = w
     }
+    private func updateWidget(_ w: Journey) {
+        #if MARGINALIA_WIDGET
+        let now = Date()
+        let day = LocalDay.id(now)
+        let p = w.progress(day, road: tale.road)
+        guard let s = tale.road[safe: min(p.stage, tale.road.count - 1)] else { return }
+        let count = w.walk(day).total
+        let quota = w.quota(day)
+        let note: String
+        if p.finished != nil { note = t("Путь завершён", "Journey complete") }
+        else if p.atGate { note = l(s.guardian) }
+        else { note = t("До конца этапа: \(num(s.length-p.position))", "\(num(s.length-p.position)) steps left") }
+        let previous = WidgetSnapshot.read()
+        if let previous, Calendar.autoupdatingCurrent.isDate(previous.timestamp, inSameDayAs: now),
+           previous.stage == l(s.name), previous.roadNote == note, previous.steps == count, previous.quota == quota,
+           previous.english == english { return }
+        let url = Bundle.main.resourceURL?.appendingPathComponent("Resources/Art/st_\(s.id).jpg")
+        let miniature = url.flatMap { try? Data(contentsOf: $0) }
+        if WidgetSnapshot(timestamp: now, stage: l(s.name), steps: count, quota: quota, roadNote: note,
+                          english: english, miniature: miniature).write() {
+            WidgetCenter.shared.reloadTimelines(ofKind: WidgetSnapshot.kind)
+        }
+        #endif
+    }
+
     private func change(_ apply: (inout Journey) -> Void) {
         guard var current = journey else { return }
         apply(&current)

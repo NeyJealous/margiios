@@ -75,3 +75,28 @@ jobs:
           name: Marginalia-unsigned-IPA
           path: Marginalia-unsigned.ipa
           if-no-files-found: error
+      - name: Build optional iPhone widget variant
+        id: widget
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          xcodegen generate --spec project-widget.yml
+          xcodebuild -project Marginalia.xcodeproj -scheme Marginalia -configuration Release -destination 'generic/platform=iOS' -derivedDataPath .build-widget CODE_SIGNING_ALLOWED=NO build
+          app=.build-widget/Build/Products/Release-iphoneos/Marginalia.app
+          extension="$app/PlugIns/MarginaliaSteps.appex"
+          test -d "$extension"
+          # Ad-hoc signatures carry App Groups for AltStore to provision and replace.
+          # They are not valid for installation and contain no Apple account or certificate.
+          codesign --force --sign - --entitlements Config/AppGroup.entitlements --generate-entitlement-der "$extension"
+          codesign --force --sign - --entitlements Config/AppGroup.entitlements --generate-entitlement-der "$app"
+          codesign --verify --deep --strict "$app"
+          mkdir -p package-widget/Payload
+          ditto "$app" package-widget/Payload/Marginalia.app
+          (cd package-widget && zip -qr ../Marginalia-widget-experimental.ipa Payload)
+          unzip -tq Marginalia-widget-experimental.ipa
+      - uses: actions/upload-artifact@v4
+        if: steps.widget.outcome == 'success'
+        with:
+          name: Marginalia-widget-experimental
+          path: Marginalia-widget-experimental.ipa
+          if-no-files-found: error
