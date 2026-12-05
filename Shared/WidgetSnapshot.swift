@@ -27,7 +27,7 @@ struct WidgetSnapshot: Codable {
     }
     @discardableResult
     func write() -> Bool {
-        guard let url, let data = try? JSONEncoder().encode(self) else { return false }
+        guard let url = Self.url, let data = try? JSONEncoder().encode(self) else { return false }
         do {
             try data.write(to: url, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
             return true
